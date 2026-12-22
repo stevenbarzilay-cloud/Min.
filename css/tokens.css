@@ -16,29 +16,24 @@
   --gutter:clamp(16px,4vw,64px);
 }
 
-/* שניים ביחד */
-:root[data-view=pair]{
-  --ground:#221426; --ink:#fbeeee; --quiet:#c9b3c6;
-  --dot-a:var(--lamp-a); --dot-b:var(--lamp-b);
-  --lamp-a:#ff6a2b;      /* האור של הסרט הראשון */
-  --lamp-b:#16c7d8;      /* האור של הסרט השני */
-  --lamp-scale:1;
-}
-
-/* לפי השעון */
-:root[data-view=clock]{
+/* עמוד הערב */
+:root[data-view=home]{
   --ground:#f2d33c; --ink:#1b1a14; --quiet:#4f4715;
-  --dot-a:var(--ink); --dot-b:var(--until);
-  --until:#d83a1c;       /* הנקודה של שעת הסיום */
-  --f1:#4f7a34; --f2:#2f62c4; --f3:#d83a1c; --f4:#f8a9bd; --f5:#1b1a14;
-  --band:62;             /* עובי הטבעת */
+  --dot:#d2432a;         /* הנקודות בלוגו והעיגול שהשעון הופך אליו */
+  --count:3.8;           /* כמה שניות השעון סופר */
 }
-
-/* המדף */
-:root[data-view=shelf]{
-  --ground:#ffffff; --ink:#15140f; --quiet:#5d5b52;
-  --dot-a:#de4d2d; --dot-b:#de4d2d;
-  --spine:1;             /* עובי השדרות */
+/* צבע לכל סרט: רקע, עיגול, טקסט */
+:root{
+  --f1:#4a7331; --f1b:#e3e58f; --f1t:#ffffff;
+  --f2:#2c5cbb; --f2b:#f2d33c; --f2t:#ffffff;
+  --f3:#cb3516; --f3b:#f8b4c4; --f3t:#ffffff;
+  --f4:#f8a9bd; --f4b:#cb3516; --f4t:#1b1a14;
+  --f5:#1b1a14; --f5b:#e0a72e; --f5t:#fff6d6;
+  --spine:1;             /* עובי השדרות במדף */
   --spine-gap:3px;
   --sleeve-radius:2px;
+}
+/* הארכיון */
+:root[data-view=archive]{
+  --ground:#ffffff; --ink:#15140f; --quiet:#5d5b52; --dot:#de4d2d;
 }

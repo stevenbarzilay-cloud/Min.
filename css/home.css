@@ -1,0 +1,69 @@
+/* הפתיחה */
+.opening{position:fixed;inset:0;z-index:4;background:var(--ground);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,4dvh,48px);padding:20px;cursor:pointer}
+.landing .opening{background:none}
+.opening .q{font-size:min(8.6vw,17dvh);will-change:transform}
+.opening #count{min-width:.84em;text-align:right}
+.dialbox{position:relative;width:min(58dvh,88vw);aspect-ratio:1;flex:none}
+#dial{display:block;width:100%;height:100%;overflow:visible}
+.ticks{stroke:var(--ink);stroke-width:2}.nums{font:500 17px var(--text);text-anchor:middle;fill:var(--ink)}
+.arc{stroke:var(--ground);stroke-width:2}.hand{stroke:var(--ink);stroke-width:4;stroke-linecap:round}
+.hub{position:absolute;inset:32%;display:grid;place-items:center;text-align:center;font-size:clamp(19px,3.2dvh,30px);line-height:1}
+.sun{position:absolute;border-radius:50%;background:var(--dot);transform:scale(0);will-change:transform}
+#skip{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));right:var(--gutter)}
+html.counting{overflow:hidden}
+html.counting .top,html.counting main,html.counting .foot{visibility:hidden}
+html.landing .eve h1,html.landing .evetext,html.landing .art{visibility:visible}
+
+/* הערב */
+.eve{--t:calc(min(8.6vw,17dvh)*var(--title-scale));display:grid;grid-template-columns:minmax(0,1fr) min(67vw,calc((100dvh - 86px - var(--t)*1.2)*1.5));min-height:calc(100dvh - 74px);grid-template-rows:auto 1fr}
+.eve h1{grid-column:1/-1;font-size:var(--t);padding:0 var(--gutter) .16em;align-self:end}
+.evetext{padding:0 var(--gutter) clamp(24px,3vw,44px);align-self:end}
+.art{align-self:end}
+.evetext .en{font-size:clamp(22px,2vw,32px);font-style:italic;line-height:1.15;margin:14px 0 18px;text-align:right}
+#eve-intro{font-size:17px;max-width:40ch}
+.evetext .acts{margin-top:26px}
+.btn.big{min-height:56px;padding-inline:28px;font-size:18px}
+.ends{margin-top:12px;color:var(--quiet)}
+.art{margin:0}
+.art img{display:block;width:100%;height:auto}
+
+/* התוכנייה */
+.prog{background:var(--ground)}
+.proghead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px 40px;align-items:end;padding:clamp(36px,5vw,72px) var(--gutter) 28px}
+.proghead h2{font:var(--title-weight) calc(clamp(38px,4.6vw,72px)*var(--title-scale))/1 var(--title-font),"Frank Ruhl Libre",serif;letter-spacing:var(--title-track)}
+.proghead p{max-width:62ch}
+.strip{display:flex;height:64px}
+.strip button{border:0;cursor:pointer;padding:0;min-width:0;font-variant-numeric:tabular-nums;overflow:hidden}
+.strip button:hover{text-decoration:underline}
+.films{list-style:none}
+.films li{--hh:calc(330px + var(--len)*240px);background:var(--bg);color:var(--ink);--ground:var(--bg);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 clamp(20px,5vw,90px);padding-inline:var(--gutter);overflow:hidden;min-height:var(--hh)}
+.ft{align-self:center;padding-block:30px}
+.films h3{font-size:clamp(46px,7vw,118px);font-weight:400;line-height:.9;text-align:right}
+.films .by{font-weight:500;margin:14px 0 8px}
+.films .note{max-width:54ch;font-size:17px}
+.fm{display:flex;align-items:center;gap:18px;margin-top:18px}
+.du{font-size:26px;font-variant-numeric:tabular-nums}
+.ill{height:calc(var(--hh)*1.1);aspect-ratio:1;align-self:end;margin-bottom:calc(var(--hh)*-.13);display:block}
+.ill .disc{fill:var(--alt)}.ill .ink{fill:#1b1a14}.ill .line{fill:none;stroke:#1b1a14}.ill .alt{fill:var(--alt)}
+#film-maker .ill g.alt{fill:#f2d33c}
+
+@media(max-width:1000px){
+  .eve{grid-template-columns:minmax(0,1fr);min-height:0}
+  .art{order:-1;grid-column:1/-1}
+  .evetext{padding-top:4px}
+  .eve{--t:calc(clamp(46px,12.4vw,120px)*var(--title-scale));grid-template-rows:none}
+  .eve h1{padding-top:22px}
+  .proghead{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:700px){
+  .opening .q{flex-wrap:wrap;justify-content:center;font-size:18vw;row-gap:.06em}
+  .opening .q span:first-child{flex:0 0 100%;text-align:center;font-size:.72em}
+  .dialbox{width:min(88vw,50dvh)}.nums{font-size:21px}
+  .strip{height:48px}.strip button{font-size:14px}
+  .films li{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:26px}
+  .ft{padding-block:0 18px}
+  .films h3{font-size:clamp(44px,14vw,64px)}
+  .ill{width:76%;height:auto;justify-self:end;margin:0 0 -9%}
+}
+@media(min-width:1100px){.studio .eve{--t:calc(6.2vw*var(--title-scale));grid-template-columns:minmax(0,1fr) 46vw}}
+.landing #skip{opacity:0}

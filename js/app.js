@@ -8,18 +8,19 @@ const MIN = window.MIN = {
   calm: matchMedia('(prefers-reduced-motion:reduce)'),
   views: {},
   say: t => { MIN.$('#live').textContent = t; },
-  load: k => { try { return JSON.parse(localStorage.getItem('min2.' + k)); } catch { return null; } },
-  save: (k, v) => { try { localStorage.setItem('min2.' + k, JSON.stringify(v)); } catch {} },
+  load: k => { try { return JSON.parse(localStorage.getItem('min3.' + k)); } catch { return null; } },
+  save: (k, v) => { try { localStorage.setItem('min3.' + k, JSON.stringify(v)); } catch {} },
 };
 
 MIN.route = () => {
-  const want = location.hash.slice(1), view = MIN.views[want] ? want : (want === 'main' ? document.documentElement.dataset.view : 'pair');
+  const want = location.hash.slice(1), root = document.documentElement;
+  const view = want === 'archive' && !root.classList.contains('small') ? 'archive' : want === 'main' ? root.dataset.view : 'home';
   document.documentElement.dataset.view = view;
   document.querySelectorAll('.top nav a').forEach(a => a.hash === '#' + view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  MIN.views[view].show?.();
+  MIN.views[view].show(want);
   dispatchEvent(new Event('min:view'));
 };
-addEventListener('hashchange', () => { MIN.route(); if (location.hash !== '#main') scrollTo(0, 0); });
+addEventListener('hashchange', () => { MIN.route(); if (location.hash === '#archive') scrollTo(0, 0); });
 
 { // חדר ההקרנה
   const { $, esc, mmss, la } = MIN, room = $('#room');
@@ -49,7 +50,7 @@ addEventListener('hashchange', () => { MIN.route(); if (location.hash !== '#main
   const leader = () => {
     const box = document.createElement('div');
     box.className = 'leader';
-    box.innerHTML = `<div class="logo">${$('.top .logo').innerHTML}</div><button type="button" class="btn line" data-do="skip">לדלג</button>`;
+    box.innerHTML = `<div>${$('.top .mark').outerHTML}</div><button type="button" class="btn line" data-do="skip">לדלג</button>`;
     room.append(box);
     $('button', box).focus();
     timer = setTimeout(skip, 2300);

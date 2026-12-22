@@ -14,13 +14,17 @@ h1{font-family:var(--title-font),"Frank Ruhl Libre",serif;font-weight:var(--titl
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 
 .view{display:none;flex:1}
-[data-view=pair] #v-pair,[data-view=clock] #v-clock,[data-view=shelf] #v-shelf{display:flex;flex-direction:column}
+[data-view=home] #v-home,[data-view=archive] #v-shelf,[data-view=home].small #v-shelf{display:flex;flex-direction:column}
+[data-view=home].small #v-shelf{--ground:#fff;--ink:#15140f;--quiet:#5d5b52;background:#fff;color:#15140f;padding-top:clamp(36px,5vw,72px)}
 
 .top{display:flex;align-items:center;gap:12px clamp(12px,3vw,44px);padding:14px var(--gutter);position:relative;z-index:2}
-.logo{flex:none;display:block;width:92px;color:var(--ink)}
-.logo svg{display:block;width:100%;overflow:visible}
-.dot-a{fill:var(--dot-a)}.dot-b{fill:var(--dot-b)}
-.top nav{display:flex;gap:clamp(4px,1.4vw,20px);flex:1}
+.q{display:inline-flex;align-items:baseline;gap:.2em;font-family:var(--latin);line-height:1;white-space:nowrap;text-decoration:none;color:var(--ink);letter-spacing:-.02em}
+.q b{font-weight:400;font-variant-numeric:lining-nums tabular-nums}
+.q .mark+span{margin-left:-.12em}
+.mark{display:inline-block;height:1em;width:auto;aspect-ratio:105/44;overflow:visible;transform:translateY(.05em);flex:none}
+.dot{fill:var(--dot)}
+.top .q{font-size:29px;padding:8px 0}
+.top nav{display:flex;flex:1}
 .top nav a{padding:10px 6px;text-decoration:none;white-space:nowrap;color:var(--quiet)}
 .top nav a[aria-current]{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
 .top nav a:hover{color:var(--ink)}
@@ -39,9 +43,9 @@ h1{font-family:var(--title-font),"Frank Ruhl Libre",serif;font-weight:var(--titl
 #room{width:100%;height:100%;max-width:none;max-height:none;border:0;margin:0;padding:0;background:#0d0b0c;color:#f4efe9;--ink:#f4efe9;--ground:#0d0b0c;overflow:auto}
 #room::backdrop{background:#0d0b0c}
 .leader{position:absolute;inset:0;display:grid;place-items:center;background:#0d0b0c;z-index:2}
-.leader .logo{width:min(46vw,420px)}
+.leader .mark{height:min(20vw,180px)}
 .leader circle{fill:#ff6a2b;animation:cue 1.9s steps(1) both}
-.leader .dot-b{animation-name:cue2}
+.leader .dot+.dot{animation-name:cue2}
 @keyframes cue{0%{opacity:0}25%{opacity:1}}
 @keyframes cue2{0%{opacity:0}62%{opacity:1}}
 .leader button{position:absolute;bottom:24px;inset-inline-start:var(--gutter)}
@@ -77,14 +81,7 @@ input[type=range]{accent-color:var(--ink);width:100%;height:32px;margin:0}
 @media(min-width:1100px){
   .studio body{padding-left:356px}
   .studio #studio{top:12px;max-height:none}
-  .studio .wall{--d:calc(min(60dvh,30vw)*var(--lamp-scale))}
-  .studio .dialbox{width:min(82dvh,38vw)}
-  .studio .say h1{font-size:calc(4vw*var(--title-scale))}
 }
 
-@media(max-width:600px){
-  .top{flex-wrap:wrap;justify-content:space-between;padding-block:10px 4px}
-  .top nav{order:3;flex:1 0 100%;justify-content:space-between}
-  .logo{width:78px}
-}
+@media(max-width:600px){.top{padding-block:8px;gap:10px}.top .q{font-size:21px}.top nav{justify-content:flex-end}.top .btn{padding-inline:15px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

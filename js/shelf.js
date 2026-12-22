@@ -4,15 +4,17 @@
   const edits = MIN.load('covers') || {};
   const HE = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];
   const day = s => { const [y, m, d] = s.split('-').map(Number); return `${d} ב${HE[m - 1]} ${y}`; };
-  const nights = [
-    { key: 'issue', title: MIN_ISSUE.originalTitle, he: MIN_ISSUE.title, theme: MIN_ISSUE.introduction, accent: '#e8d3b0', deep: '#de4d2d', img: 'assets/working-life-cover.webp', imgPos: '14% 50%',
+  const FROM = 8;   // מכמה ערבים המדף הופך לעמוד ארכיון נפרד
+  const every = [
+    { key: 'issue', title: MIN_ISSUE.originalTitle, he: MIN_ISSUE.title, theme: MIN_ISSUE.introduction, accent: MIN_ISSUE.color, deep: MIN_ISSUE.cover.sun.color, img: MIN_ISSUE.cover.src, imgPos: '14% 50%',
       films: MIN_ISSUE.films.map(f => ({ title: f.title, director: f.directors.join(', '), year: f.year, len: mmss(f.seconds) })) },
     ...MIN_MONTHS.flatMap(m => m.nights.map(n => ({ key: n.date, month: m.id, title: n.title, he: m.title, theme: n.theme, accent: m.accent, deep: MIN_DEEP[m.id],
       films: n.films.map(f => ({ ...f, len: f.minutes ? f.minutes + '′' : '' })),
       ...(n.date === '2026-12-21' ? { img: 'assets/motion-study.webp', imgPos: '66% 50%' } : {}) }))),
   ];
-  const today = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);   // תאריך מקומי
-  let open = Math.max(1, nights.findIndex(n => n.month && n.key >= today)), flipped = false, editing = false;
+  // כמה ערבים כבר על המדף. באתר חי זה פשוט אורך הרשימה; כאן אפשר לשנות ב־Studio כדי לראות איך הוא גדל.
+  let nights = every.slice(0, MIN.load('evenings') || 1);
+  let open = nights.length - 1, flipped = false, editing = false;
 
   const cover = n => edits[n.key] || MIN_COVERS[n.key];
   const paint = (c, n) => ({ ink: '#15140f', paper: '#ffffff', deep: n.deep, accent: n.accent })[c] || n.deep;
@@ -41,7 +43,22 @@
   const build = () => {
     shelf.innerHTML = nights.map((n, i) => `<div class="sleeve" data-i="${i}" style="--n:${n.films.length};--c:${n.accent}">
       <button type="button" class="spine" tabindex="-1" aria-label="${esc(n.title)}${n.month ? ', ' + day(n.key) : ''}"><span class="minis">${mini(n)}</span><span class="t la" dir="ltr" lang="en">${esc(n.title)}</span><span class="dt">${n.month ? +n.key.slice(8) + '.' + +n.key.slice(5, 7) : '01'}</span></button></div>`).join('');
-    $('#months').innerHTML = MIN_MONTHS.map(m => `<button type="button" data-m="${m.id}" style="--c:${m.accent}"><span>${HE[+m.id.slice(5) - 1]}</span><small>${m.id.slice(0, 4)}</small></button>`).join('');
+    $('#months').innerHTML = MIN_MONTHS.filter(m => nights.some(n => n.month === m.id)).map(m => `<button type="button" data-m="${m.id}" style="--c:${m.accent}"><span>${HE[+m.id.slice(5) - 1]}</span><small>${m.id.slice(0, 4)}</small></button>`).join('');
+  };
+  const wide = matchMedia('(min-width:861px)'), solo = () => nights.length === 1 && wide.matches;   // ערב יחיד מוצג פרוש
+  const size = () => {
+    shelf.classList.toggle('solo', nights.length === 1); $('#shelf-flip').hidden = solo();
+    const c = nights.length, small = c < FROM;
+    document.documentElement.classList.toggle('small', small);
+    $('#to-archive').hidden = small; $('#months').hidden = small;
+    $('#shelf-title').textContent = c === 1 ? 'הראשון על המדף' : `${c} ערבים על המדף`;
+    $('#shelf-note').textContent = c === 1 ? 'כל ערב מקבל עטיפה ונשאר כאן אחרי ההקרנה.' : 'שולפים עטיפה, הופכים, וקוראים מה הוקרן.';
+    $('#shelf-prev').hidden = $('#shelf-next').hidden = c === 1;
+  };
+  MIN.evenings = c => {
+    if (c === undefined) return nights.length;
+    nights = every.slice(0, c); open = c - 1; flipped = false; editing = false; MIN.save('evenings', c);
+    drawDesk(); size(); build(); if (document.documentElement.classList.contains('small') && document.documentElement.dataset.view === 'archive') location.hash = 'tonight'; else show(open, { smooth: false });
   };
   const show = (i, { scroll = true, smooth = true } = {}) => {
     i = Math.max(0, Math.min(nights.length - 1, i));
@@ -55,11 +72,11 @@
     el.classList.add('open');
     sides();
     $('#now-title').textContent = n.month ? n.title : n.he; $('#now-title').dir = 'auto';
-    $('#now-meta').textContent = n.month ? `${day(n.key)}, ${n.films.length} סרטים. ${n.he}` : `הגיליון המוביל, ${n.films.length} סרטים`;
+    $('#now-meta').textContent = n.month ? `${day(n.key)}, ${n.films.length} סרטים. ${n.he}` : `ערב 01, ${n.films.length} סרטים`;
     $('#shelf-prev').disabled = !i; $('#shelf-next').disabled = i === nights.length - 1;
     document.querySelectorAll('#months button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === n.month));
     if (editing) n.img ? (editing = false, drawDesk()) : drawDesk();
-    $('#shelf-edit').disabled = !!n.img;
+    $('#shelf-edit').hidden = !!n.img;
     if (scroll) center(smooth);
   };
   const center = smooth => {
@@ -69,10 +86,10 @@
   const sides = () => {
     const c = $('.sleeve.open .card', shelf); if (!c) return;
     c.classList.toggle('flip', flipped);
-    $('.front', c).inert = flipped; $('.back', c).inert = !flipped;
+    $('.front', c).inert = flipped && !solo(); $('.back', c).inert = !flipped && !solo();
     $('#shelf-flip').textContent = flipped ? 'לחזית' : 'להפוך';
   };
-  const flip = () => { flipped = !flipped; if (flipped && editing) { editing = false; drawDesk(); } sides(); };
+  const flip = () => { if (solo()) return; flipped = !flipped; if (flipped && editing) { editing = false; drawDesk(); } sides(); };
 
   shelf.addEventListener('click', e => {
     if (e.target.closest('[data-do=room]')) return MIN.screen(MIN_ISSUE.films.map(f => f.id));
@@ -137,8 +154,9 @@
   });
   for (const x of ['pointerup', 'pointercancel']) shelf.addEventListener(x, () => { hold = null; });
 
-  build();
+  size(); build();
+  wide.addEventListener('change', () => { size(); sides(); center(false); });
   MIN.sheet = () => nights.map(face).join('');
-  MIN.views.shelf = { show: () => { show(open, { smooth: false }); requestAnimationFrame(() => center(false)); } };
-  addEventListener('min:style', () => document.documentElement.dataset.view === 'shelf' && center(false));
+  MIN.views.archive = { show: () => { show(open, { smooth: false }); requestAnimationFrame(() => center(false)); } };
+  addEventListener('min:style', () => center(false));
 }

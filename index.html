@@ -1,86 +1,56 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl" data-view="pair">
+<html lang="he" dir="rtl" data-view="home">
 <head>
 <meta charset="utf-8">
-<title>Min. שתי נקודות</title>
-<meta name="claude:search" content="Three interactive Hebrew interface studies for Min., an independent short film club. Two coloured lamps are dragged together to merge film shadows, a clock dial fits films between two times, and a shelf of 52 sleeves opens into covers drawn from two dots. A studio panel edits colours, type and covers.">
+<title>Min. הערב</title>
+<meta name="claude:search" content="A Hebrew home page for Min., an independent short film club. It opens on the question Do you have 64 min.? while a clock counts the evening, then the clock turns into the red sun of the cover art and the programme of five films appears. A shelf of film sleeves grows into an archive, and a studio panel edits colours, type and covers.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/pair.css">
-<link rel="stylesheet" href="css/clock.css">
+<link rel="stylesheet" href="css/home.css">
 <link rel="stylesheet" href="css/shelf.css">
 <link rel="stylesheet" href="css/my-edits.css">
 </head>
 <body>
 <a class="skip" href="#main">דילוג לתוכן</a>
 <header class="top">
-  <a class="logo" href="#pair" aria-label="Min. מועדון קולנוע עצמאי">
-    <svg viewBox="3 4 105 44" aria-hidden="true">
-      <path fill="currentColor" transform="scale(.86 1)" d="M4 46V21h8v4q4-5 10-5 7 0 10 6 5-6 12-6 11 0 11 12v14h-9V33q0-6-5-6t-5 6v13h-9V33q0-6-5-6t-9 6v13zM61 21h9v25h-9zM76 21h9v4q5-5 11-5 11 0 11 13v13h-9V33q0-6-5-6t-8 7v12h-9z"/>
-      <circle class="dot-a" cx="56.3" cy="11" r="4.7"/><circle class="dot-b" cx="102" cy="41.3" r="4.7"/>
-    </svg>
-  </a>
-  <nav aria-label="שלושת הדמואים">
-    <a href="#pair">שניים ביחד</a>
-    <a href="#clock">לפי השעון</a>
-    <a href="#shelf">המדף</a>
-  </nav>
+  <a class="q" id="mast" href="#tonight" dir="ltr" aria-label="Min. הערב מההתחלה"><span>Do you have</span> <b data-min></b> <svg class="mark" viewBox="3 4 105 44" aria-hidden="true"><path fill="currentColor" transform="scale(.86 1)" d="M4 46V21h8v4q4-5 10-5 7 0 10 6 5-6 12-6 11 0 11 12v14h-9V33q0-6-5-6t-5 6v13h-9V33q0-6-5-6t-9 6v13zM61 21h9v25h-9zM76 21h9v4q5-5 11-5 11 0 11 13v13h-9V33q0-6-5-6t-8 7v12h-9z"/><circle class="dot" cx="56.3" cy="11" r="4.7"/><circle class="dot" cx="102" cy="41.3" r="4.7"/></svg><span>?</span></a>
+  <nav aria-label="ראשי"><a href="#archive" id="to-archive" hidden>הארכיון</a></nav>
   <button type="button" id="studio-open" class="btn line" aria-expanded="false" aria-controls="studio">Studio</button>
 </header>
 
+<!-- הפתיחה: השאלה, השעון והנקודה שנוחתת בכריכה -->
+<div class="opening" id="opening" hidden>
+  <div class="q" id="ask" dir="ltr" aria-hidden="true"><span>Do you have</span> <b id="count"></b> <svg class="mark" viewBox="3 4 105 44" aria-hidden="true"><path fill="currentColor" transform="scale(.86 1)" d="M4 46V21h8v4q4-5 10-5 7 0 10 6 5-6 12-6 11 0 11 12v14h-9V33q0-6-5-6t-5 6v13h-9V33q0-6-5-6t-9 6v13zM61 21h9v25h-9zM76 21h9v4q5-5 11-5 11 0 11 13v13h-9V33q0-6-5-6t-8 7v12h-9z"/><circle class="dot" cx="56.3" cy="11" r="4.7"/><circle class="dot" cx="102" cy="41.3" r="4.7"/></svg><span>?</span></div>
+  <div class="dialbox" id="dialbox"><svg id="dial" viewBox="-300 -300 600 600" aria-hidden="true"></svg><div class="hub la" id="hub" dir="ltr"></div></div>
+  <div class="sun" id="sun"></div>
+  <button type="button" class="btn line" id="skip">לדלג</button>
+</div>
+
 <main id="main" tabindex="-1">
-
-  <!-- 5 · Double Exposure -->
-  <section class="view" id="v-pair" aria-labelledby="pair-title">
-    <div class="wall">
-      <div class="stage" id="stage">
-        <div class="lamp a" id="lamp-a"></div>
-        <div class="lamp b" id="lamp-b"></div>
+  <section class="view" id="v-home" aria-labelledby="eve-title">
+    <div class="eve">
+      <h1 id="eve-title"></h1>
+      <div class="evetext">
+        <p class="la en" id="eve-en" dir="ltr" lang="en"></p>
+        <p id="eve-intro"></p>
+        <div class="acts"><button type="button" class="btn full big" id="yes">כן, להתחיל</button><a class="btn line big" href="#programme" id="to-prog">לתוכנייה</a></div>
+        <p class="ends" id="ends"></p>
       </div>
-      <div class="cap a" id="cap-a"></div>
-      <div class="cap b" id="cap-b"></div>
-      <div class="focus">
-        <label for="gap" id="gap-label">גררו את האורות זה אל זה</label>
-        <input type="range" id="gap" min="0" max="100" value="62" aria-describedby="gap-label">
-      </div>
+      <figure class="art" id="art"><img id="cover" alt=""></figure>
     </div>
-    <div class="lower">
-      <h1 id="pair-title"></h1>
-      <p id="pair-note"></p>
-      <div class="acts">
-        <button type="button" class="btn full" id="pair-play"></button>
-        <button type="button" class="btn line" id="pair-next"></button>
-      </div>
+    <div class="prog" id="prog">
+      <div class="proghead"><h2>התוכנייה</h2><p id="seq"></p></div>
+      <div class="strip" id="strip"></div>
+      <ol class="films" id="films"></ol>
     </div>
-    <div class="twofields" id="pair-films"></div>
   </section>
 
-  <!-- 1 · Time Index -->
-  <section class="view" id="v-clock" aria-labelledby="clock-title">
-    <div class="face">
-      <div class="say">
-        <h1 id="clock-title">יש לי <output id="win-n" for="dial"></output> דקות</h1>
-        <p id="clock-line"></p>
-        <div class="chips" id="presets" role="group" aria-label="כמה זמן יש"></div>
-        <div class="acts">
-          <button type="button" class="btn full" id="clock-play"></button>
-          <button type="button" class="btn line" id="clock-other">הרכב אחר</button>
-        </div>
-      </div>
-      <div class="dialbox">
-        <svg id="dial" viewBox="-300 -300 600 600" role="group" aria-label="שעון הערב"></svg>
-        <div class="hub" id="hub" aria-live="polite"></div>
-      </div>
-    </div>
-    <ol class="order" id="order"></ol>
-  </section>
-
-  <!-- 4 · Sleeve Library -->
+  <!-- המדף: בהתחלה סוגר את עמוד הערב, ובהמשך עמוד ארכיון -->
   <section class="view" id="v-shelf" aria-labelledby="shelf-title">
     <div class="shelfhead">
-      <h1 id="shelf-title">52 ערבי קצרים</h1>
-      <p>הכריכות מצוירות משתי הנקודות של הלוגו. עובי השדרה הוא מספר הסרטים בערב.</p>
+      <h2 id="shelf-title"></h2>
+      <p id="shelf-note"></p>
     </div>
     <div class="shelf" id="rack" tabindex="0" role="group" aria-label="מדף השרוולים, חצים לדפדוף"></div>
     <div class="shelfbar">
@@ -97,7 +67,7 @@
   </section>
 </main>
 
-<footer class="foot"><span>Min. מועדון קולנוע עצמאי</span><span>הגיליון: חיי העבודה של החפצים, <bdi>63:31</bdi></span></footer>
+<footer class="foot"><span>Min. מועדון קולנוע עצמאי</span><span>הכריכה היא עבודת דימוי מקורית של המועדון</span></footer>
 
 <aside id="studio" aria-label="Studio" hidden></aside>
 <dialog id="room" aria-labelledby="room-title"></dialog>
@@ -108,8 +78,7 @@
 <script src="content/covers.js"></script>
 <script src="content/drawings.js"></script>
 <script src="js/app.js"></script>
-<script src="js/pair.js"></script>
-<script src="js/clock.js"></script>
+<script src="js/home.js"></script>
 <script src="js/shelf.js"></script>
 <script src="js/studio.js"></script>
 <script>MIN.route()</script>
