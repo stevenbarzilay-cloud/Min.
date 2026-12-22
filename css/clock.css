@@ -1,0 +1,40 @@
+[data-view=clock]{color-scheme:light}
+.face{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px clamp(24px,5vw,90px);padding:0 var(--gutter) clamp(24px,3vw,44px)}
+.say h1{font-size:calc(clamp(44px,5.4vw,84px)*var(--title-scale))}
+.say output{display:block;font-size:3.1em;line-height:.84;letter-spacing:-.06em;font-variant-numeric:lining-nums tabular-nums;color:var(--until);margin:.02em 0 .06em}
+#clock-line{font-size:19px;max-width:32ch;margin:18px 0 20px;min-height:3.1em}
+.dialbox{position:relative;width:min(82dvh,54vw);aspect-ratio:1}
+#dial{display:block;width:100%;height:100%;overflow:visible;touch-action:pan-y}
+.ticks{stroke:var(--ink);stroke-width:2}
+.nums{font:500 17px var(--text);text-anchor:middle;fill:var(--ink)}
+.thread,.hand{fill:none;stroke:var(--ink);stroke-width:2.5}
+.arc{cursor:pointer;stroke:var(--ground);stroke-width:2}.arc:hover{opacity:.86}
+.knob{cursor:grab;outline:0;touch-action:none}.knob:active{cursor:grabbing}
+.hit{fill:transparent}.pt{fill:var(--ink);stroke:var(--ground);stroke-width:5}
+.knob.end .pt{fill:var(--until)}
+.knob:focus-visible .hit{stroke:var(--ink);stroke-width:3}
+.hub{position:absolute;inset:33%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;line-height:1.1}
+.hub b{font:700 clamp(27px,3.6vw,58px)/1 "Frank Ruhl Libre",serif;font-variant-numeric:lining-nums}
+.hub .la{font-size:clamp(20px,2.2vw,34px);line-height:1}
+.hub span{margin-top:6px}
+.order{list-style:none;background:var(--ink);color:#fff8d9;--ink-on:#fff8d9;padding:clamp(20px,3vw,40px) var(--gutter) clamp(28px,4vw,56px)}
+.order li{--ink:#fff8d9;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) 170px auto;gap:4px 28px;align-items:center;padding:18px 0 20px;position:relative}
+.order i{grid-column:1/-1;height:10px;min-width:10px;border-radius:5px;outline:1px solid #fff8d940;justify-self:start;margin-bottom:8px}
+.order h2{font-size:clamp(28px,2.7vw,40px);line-height:1.05;text-align:right}
+.order p{color:#d8d0a8;font-size:15px}.order .nt{max-width:56ch;font-size:16px}
+.order .du{display:block;text-align:inherit;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.order .st{text-align:right}
+.order .st span{color:#d8d0a8;font-size:15px}.order .st b{color:#fff8d9}
+.order .long{opacity:.62}
+.order .long i{background:none!important}
+@media(max-width:1000px){.order li{grid-template-columns:minmax(0,1fr) auto}.order .nt{grid-column:1/-1;order:5;margin-top:6px}.order .btn{grid-column:1/-1;order:6;justify-self:start;margin-top:8px}.order .st{text-align:left}}
+@media(max-width:860px){
+  .face{grid-template-columns:minmax(0,1fr);gap:14px}
+  .say{display:contents}
+  .say h1{order:1;display:flex;align-items:baseline;gap:.22em;font-size:calc(38px*var(--title-scale));white-space:nowrap}
+  .say output{font-size:2.3em;margin:0}
+  .dialbox{order:2;width:min(100%,58dvh);justify-self:center}
+  #clock-line{order:3;margin:0;min-height:0;font-size:17px}#presets{order:4;margin:0}.say .acts{order:5}
+  #presets button{padding:6px 13px}
+  .nums{font-size:22px}
+}

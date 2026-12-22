@@ -1,0 +1,44 @@
+/* כל מה שמשנים ביד נמצא כאן. Studio כותב אותם משתנים אל my-edits.css. */
+@font-face{font-family:"Frank Ruhl Libre";src:url(../assets/fonts/FrankRuhlLibre.ttf);font-weight:300 900;font-display:swap}
+@font-face{font-family:"Heebo";src:url(../assets/fonts/Heebo.ttf);font-weight:100 900;font-display:swap}
+@font-face{font-family:"Karantina";src:url(../assets/fonts/Karantina-Bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:"Suez One";src:url(../assets/fonts/SuezOne-Regular.ttf);font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(../assets/fonts/instrument-serif-normal-400.ttf);font-display:swap;size-adjust:112%}
+@font-face{font-family:"Instrument Serif";src:url(../assets/fonts/instrument-serif-italic-400.ttf);font-style:italic;font-display:swap;size-adjust:112%}
+
+:root{
+  --title-font:"Frank Ruhl Libre";
+  --title-weight:700;
+  --title-scale:1;
+  --title-track:-0.03em;
+  --latin:"Instrument Serif",Georgia,serif;
+  --text:"Heebo",Arial,sans-serif;
+  --gutter:clamp(16px,4vw,64px);
+}
+
+/* שניים ביחד */
+:root[data-view=pair]{
+  --ground:#221426; --ink:#fbeeee; --quiet:#c9b3c6;
+  --dot-a:var(--lamp-a); --dot-b:var(--lamp-b);
+  --lamp-a:#ff6a2b;      /* האור של הסרט הראשון */
+  --lamp-b:#16c7d8;      /* האור של הסרט השני */
+  --lamp-scale:1;
+}
+
+/* לפי השעון */
+:root[data-view=clock]{
+  --ground:#f2d33c; --ink:#1b1a14; --quiet:#4f4715;
+  --dot-a:var(--ink); --dot-b:var(--until);
+  --until:#d83a1c;       /* הנקודה של שעת הסיום */
+  --f1:#4f7a34; --f2:#2f62c4; --f3:#d83a1c; --f4:#f8a9bd; --f5:#1b1a14;
+  --band:62;             /* עובי הטבעת */
+}
+
+/* המדף */
+:root[data-view=shelf]{
+  --ground:#ffffff; --ink:#15140f; --quiet:#5d5b52;
+  --dot-a:#de4d2d; --dot-b:#de4d2d;
+  --spine:1;             /* עובי השדרות */
+  --spine-gap:3px;
+  --sleeve-radius:2px;
+}

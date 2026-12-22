@@ -1,0 +1,90 @@
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--ground)}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--ground);color:var(--ink);font:16px/1.55 var(--text);overflow-x:clip}
+main{flex:1;outline:0;display:flex;flex-direction:column}
+h1,h2,h3,p,ol{margin:0;padding:0}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+bdi{unicode-bidi:isolate}
+.la{font-family:var(--latin);font-weight:400;letter-spacing:-.01em}
+h1{font-family:var(--title-font),"Frank Ruhl Libre",serif;font-weight:var(--title-weight);letter-spacing:var(--title-track);line-height:1;text-wrap:balance}
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip:focus{position:absolute;z-index:9;top:8px;right:8px;background:var(--ink);color:var(--ground);padding:10px 16px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+.view{display:none;flex:1}
+[data-view=pair] #v-pair,[data-view=clock] #v-clock,[data-view=shelf] #v-shelf{display:flex;flex-direction:column}
+
+.top{display:flex;align-items:center;gap:12px clamp(12px,3vw,44px);padding:14px var(--gutter);position:relative;z-index:2}
+.logo{flex:none;display:block;width:92px;color:var(--ink)}
+.logo svg{display:block;width:100%;overflow:visible}
+.dot-a{fill:var(--dot-a)}.dot-b{fill:var(--dot-b)}
+.top nav{display:flex;gap:clamp(4px,1.4vw,20px);flex:1}
+.top nav a{padding:10px 6px;text-decoration:none;white-space:nowrap;color:var(--quiet)}
+.top nav a[aria-current]{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.top nav a:hover{color:var(--ink)}
+
+.btn{min-height:46px;padding:9px 20px;border-radius:99px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:500;line-height:1.3;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.full{background:var(--ink);color:var(--ground);font-weight:700}
+.btn:hover{text-decoration:underline;text-underline-offset:4px}
+.btn:disabled{opacity:.4;cursor:default;text-decoration:none}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:0;margin-bottom:16px;border:1.5px solid var(--ink);border-radius:99px;width:max-content;max-width:100%;overflow:hidden}
+.chips button{min-height:44px;padding:6px 16px;border:0;background:none;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--ground);font-weight:700}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:18px var(--gutter);color:var(--quiet);font-size:14px}
+
+/* חדר ההקרנה */
+#room{width:100%;height:100%;max-width:none;max-height:none;border:0;margin:0;padding:0;background:#0d0b0c;color:#f4efe9;--ink:#f4efe9;--ground:#0d0b0c;overflow:auto}
+#room::backdrop{background:#0d0b0c}
+.leader{position:absolute;inset:0;display:grid;place-items:center;background:#0d0b0c;z-index:2}
+.leader .logo{width:min(46vw,420px)}
+.leader circle{fill:#ff6a2b;animation:cue 1.9s steps(1) both}
+.leader .dot-b{animation-name:cue2}
+@keyframes cue{0%{opacity:0}25%{opacity:1}}
+@keyframes cue2{0%{opacity:0}62%{opacity:1}}
+.leader button{position:absolute;bottom:24px;inset-inline-start:var(--gutter)}
+.roomgrid{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) 320px;grid-template-rows:auto 1fr;gap:18px clamp(20px,3vw,48px);padding:18px var(--gutter) 28px}
+.roomhead{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.screen{aspect-ratio:16/9;width:100%;max-height:68vh;background:#1b1718;display:grid;place-items:center;text-align:center;padding:20px;position:relative}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.screen p{max-width:38ch;margin:0 auto 16px}
+.screen .acts{justify-content:center}
+.roomfilm h2{font-size:clamp(32px,4vw,52px);line-height:1.05;margin:18px 0 4px;text-align:right}
+.roomfilm .by{color:#b9aeac;margin-bottom:10px}
+.roomfilm .note{max-width:62ch;margin-bottom:16px}
+.queue{list-style:none;align-self:start}
+.queue button{width:100%;display:flex;justify-content:space-between;gap:12px;align-items:baseline;min-height:54px;background:none;border:0;border-top:1px solid #4a4142;cursor:pointer;padding:10px 0;color:#b9aeac;text-align:start}
+.queue button .la{font-size:21px;line-height:1.15}
+.queue [aria-current] button{color:#fff}
+.queue [aria-current] .la::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff6a2b;margin-inline-end:9px}
+@media(max-width:820px){.roomgrid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;align-content:start}}
+
+/* Studio */
+#studio{position:fixed;z-index:5;bottom:12px;left:12px;width:min(340px,calc(100vw - 24px));max-height:min(74dvh,640px);overflow:auto;background:#fff;color:#15140f;--ink:#15140f;--ground:#fff;border-radius:10px;padding:16px 18px 18px;box-shadow:0 10px 40px #0006;font-size:15px}
+#studio h2{font-size:18px;font-weight:700}
+#studio header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+#studio header button{width:44px;height:44px;border:0;background:none;font-size:24px;cursor:pointer;margin-inline-end:-12px}
+.ctl{display:grid;grid-template-columns:104px minmax(0,1fr) 46px;align-items:center;gap:10px;min-height:44px}
+.ctl select,.ctl input[type=color]{grid-column:2/-1;width:100%;height:38px;border:1px solid #bbb8ad;border-radius:6px;background:#fff;padding:3px 8px}
+.ctl input[type=color]{padding:3px}
+.ctl output{font-size:13px;font-variant-numeric:tabular-nums;direction:ltr}
+#studio .acts{margin-top:12px}
+#studio pre{direction:ltr;text-align:left;background:#f1f0ea;padding:10px;font-size:13px;overflow:auto;max-height:140px;margin:12px 0 0;user-select:all}
+input[type=range]{accent-color:var(--ink);width:100%;height:32px;margin:0}
+
+@media(min-width:1100px){
+  .studio body{padding-left:356px}
+  .studio #studio{top:12px;max-height:none}
+  .studio .wall{--d:calc(min(60dvh,30vw)*var(--lamp-scale))}
+  .studio .dialbox{width:min(82dvh,38vw)}
+  .studio .say h1{font-size:calc(4vw*var(--title-scale))}
+}
+
+@media(max-width:600px){
+  .top{flex-wrap:wrap;justify-content:space-between;padding-block:10px 4px}
+  .top nav{order:3;flex:1 0 100%;justify-content:space-between}
+  .logo{width:78px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
